@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyZone - Video Page</title>
+  <link rel="stylesheet" href="style.css" />
+  
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>📚 StudyZone</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="semester.html">Semester</a></li>
+        <li><a href="subjects.html">Subjects</a></li>
+        <li><a href="videos.html" class="active">Videos</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="aboutContact.html">About Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <h2>🎥 Subject Video Tutorials</h2>
+    <p>Click on any subject to watch its tutorial on YouTube (opens in new tab).</p>
+
+    <section>
+      <h2>📘 Semester 1</h2>
+      <div class="video-grid" id="sem1"></div>
+    </section>
+
+    <section>
+      <h2>📗 Semester 2</h2>
+      <div class="video-grid" id="sem2"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 StudyZone | Designed for SYBCOM (CA) Students</p>
+  </footer>
+
+  <!-- Script to auto-generate video cards -->
+  <script>
+    const videos = {
+      sem1: [
+        { id: "2hLe-dSD0rg", url: "https://www.youtube.com/watch?v=2hLe-dSD0rg&t=2195s", title: "Business Communication Skills" },
+        { id: "FR4QIeZaPeM", url: "https://www.youtube.com/watch?v=FR4QIeZaPeM", title: "Database Management System (DBMS)" },
+        { id: "5f0phlOdYvU", url: "https://www.youtube.com/watch?v=5f0phlOdYvU&list=PLU4bKOwv7tzQPILHaORZrFh0corobs6BQ", title: "Indian Knowledge System (IKS)" },
+        { id: "yDhy_7bpFBw", url: "https://www.youtube.com/watch?v=yDhy_7bpFBw&list=PLEHGYFbPuuME1nrcwFVxJp-2TzrcUkn4c", title: "Business Mathematics" },
+        { id: "kTWyt6KC9Jw", url: "https://www.youtube.com/watch?v=kTWyt6KC9Jw&list=PLaAhQ2ofZZRBjpgXHPpWF0sYwiLD5Gh1k", title: "Principles & Practice of Management" },
+        { id: "KJgsSFOSQv0", url: "https://www.youtube.com/watch?v=KJgsSFOSQv0", title: "Problem Solving Using C" },
+        { id: "8hly31xKli0", url: "https://www.youtube.com/watch?v=8hly31xKli0", title: "Programming Principles & Algorithm" },
+        { id: "Ws3BAZEivuQ", url: "https://www.youtube.com/watch?v=Ws3BAZEivuQ&list=PLukcXr8ux2wwTCUauHG5uRptASS4XoR7x", title: "Office Automation Tools" }
+      ],
+      sem2: [
+        { id: "KJgsSFOSQv0", url: "https://www.youtube.com/watch?v=KJgsSFOSQv0", title: "Advance C Programming" },
+        { id: "UOzOFutHKh0", url: "https://www.youtube.com/watch?v=UOzOFutHKh0", title: "Business Communication Skills - II" },
+        { id: "xLMCJO4Op7w", url: "https://www.youtube.com/watch?v=xLMCJO4Op7w&list=PLsOlZpO_j74pDkKWdZpqWAQfz_6AnViNG", title: "Organizational Behavior" },
+        { id: "UjPTKJ2API8", url: "https://www.youtube.com/watch?v=UjPTKJ2API8&list=PL9Cd7H8NFRQzA0_e8epz4l5rBCP2-mBWT", title: "Business Statistics - I" },
+        { id: "-ETQ97mXXF0", url: "https://www.youtube.com/watch?v=-ETQ97mXXF0", title: "Introduction to Data Science" },
+        { id: "NdeeSEknp58", url: "https://www.youtube.com/watch?v=NdeeSEknp58", title: "Relational DBMS" },
+        { id: "vacB1X0dBsc", url: "https://www.youtube.com/watch?v=vacB1X0dBsc&list=PLAVulBwBRp0oTL85yQMXSG4mfkX9r0QF0", title: "E-Commerce" },
+        { id: "SXnqZ36vvQU", url: "https://www.youtube.com/watch?v=SXnqZ36vvQU", title: "Democracy Awareness & Gender Sensitization" },
+        { id: "qz0aGYrrlhU", url: "https://www.youtube.com/watch?v=qz0aGYrrlhU", title: "Web Technology" }
+      ]
+    };
+
+    function renderVideos(list, containerId) {
+      const container = document.getElementById(containerId);
+      list.forEach(v => {
+        container.innerHTML += `
+          <a href="${v.url}" target="_blank" class="video-card">
+            <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}">
+            <h3>${v.title}</h3>
+          </a>
+        `;
+      });
+    }
+
+    renderVideos(videos.sem1, "sem1");
+    renderVideos(videos.sem2, "sem2");
+  </script>
+</body>
+</html>
